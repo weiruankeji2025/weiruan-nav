@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:
 .card{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid #e8edf5;border-radius:18px;padding:17px;box-shadow:0 4px 16px #1e3a5f0a;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#ffc9c4;box-shadow:0 16px 34px #1e3a5f18}
 .avatar{position:relative;overflow:hidden;flex:0 0 42px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff}
 .card b{font-size:16px}.card p{color:#71809a;font-size:13px;line-height:1.55;margin:5px 0 0}.tag{font-size:11px;color:#e60012;font-weight:700}
+.more{display:block;width:100%;margin:16px 0 4px;padding:15px 18px;border:1px solid #e8edf5;border-radius:18px;background:#fff;color:#43536e;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 0 -2px #eef2f8,0 12px 0 -4px #e2e8f2,0 16px 28px #1e3a5f12;transition:.2s}.more:hover{color:#e60012;border-color:#ffc9c4;transform:translateY(-2px)}.more small{display:block;margin-top:4px;color:#94a3ba;font-weight:400;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{text-align:center;color:#94a3ba;padding:50px 0}
 footer{text-align:center;color:#8a99b3;margin-top:54px;font-size:13px}footer a{color:#43536e}footer a:hover{color:#e60012}
 @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px;flex-direction:column;gap:9px}.top nav a{margin-left:11px}.stats{gap:18px}}
@@ -36,13 +37,20 @@ const chips=document.getElementById('chips'),main=document.getElementById('main'
 document.getElementById('st-total').textContent=DATA.reduce((s,d)=>s+d[1].length,0)+'+';
 ['全部',...DATA.map(d=>d[0])].forEach(c=>{let s=document.createElement('span');s.className='chip'+(c==cur?' on':'');s.textContent=c;s.onclick=()=>{cur=c;render()};chips.appendChild(s)});
 function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+const LIMIT=8,expanded=new Set();
+function card(c,n,u,d){let a=document.createElement('a');a.className='card';a.href=u;a.target='_blank';a.rel='noopener';
+let host='';try{host=new URL(u).hostname}catch(e){}
+a.innerHTML=`<span class="avatar" style="background:${COLORS[c]||'#e60012'}">${esc(n.trim()[0].toUpperCase())}${host?`<img src="https://icons.duckduckgo.com/ip3/${host}.ico" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span><span class="tag">${esc(c)}</span><br><b>${esc(n)}</b><p>${esc(d)}</p></span>`;return a}
 function render(){document.querySelectorAll('.chip').forEach(e=>e.classList.toggle('on',e.textContent==cur));let kw=q.value.trim().toLowerCase();main.innerHTML='';let shown=0;
 DATA.filter(([c])=>cur=='全部'||c==cur).forEach(([c,items])=>{let list=items.filter(([n,u,d])=>!kw||(n+d+u).toLowerCase().includes(kw));if(!list.length)return;shown+=list.length;
+let fold=!kw&&cur=='全部'&&list.length>LIMIT&&!expanded.has(c);
+let view=fold?list.slice(0,LIMIT):list;
 let sec=document.createElement('div');sec.className='sec';sec.innerHTML=`<h2>${esc(c)}</h2><span class="line"></span><span class="n">${list.length} 个站点</span>`;main.appendChild(sec);
 let g=document.createElement('div');g.className='grid';
-list.forEach(([n,u,d])=>{let a=document.createElement('a');a.className='card';a.href=u;a.target='_blank';a.rel='noopener';
-let host='';try{host=new URL(u).hostname}catch(e){}
-a.innerHTML=`<span class="avatar" style="background:${COLORS[c]||'#e60012'}">${esc(n.trim()[0].toUpperCase())}${host?`<img src="https://icons.duckduckgo.com/ip3/${host}.ico" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span><span class="tag">${esc(c)}</span><br><b>${esc(n)}</b><p>${esc(d)}</p></span>`;g.appendChild(a)});main.appendChild(g)});
+view.forEach(([n,u,d])=>g.appendChild(card(c,n,u,d)));main.appendChild(g);
+if(!kw&&cur=='全部'&&list.length>LIMIT){let rest=list.length-LIMIT;let b=document.createElement('button');b.className='more';
+b.innerHTML=expanded.has(c)?`收起 ${esc(c)} ▲<small>只显示前 ${LIMIT} 个</small>`:`展开更多 · 还有 ${rest} 个 ▼<small>${esc(list.slice(LIMIT,LIMIT+6).map(x=>x[0]).join(' · '))} …</small>`;
+b.onclick=()=>{expanded.has(c)?expanded.delete(c):expanded.add(c);render();if(!expanded.has(c))sec.scrollIntoView({behavior:'smooth',block:'start'})};main.appendChild(b)}});
 if(!shown)main.innerHTML='<div class="empty">没找到，换个关键词试试</div>';}
 q.oninput=render;render();
 </script></body></html>
