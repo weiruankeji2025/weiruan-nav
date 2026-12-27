@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>威软导航 · WeiRuan Nav</title><meta name="description" content="常用网站、VPS、独立服务器、AI、前沿科技、实用工具与开发友链导航">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#070b14;color:#e8eefc}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}
+.hero{text-align:center;padding:54px 16px 34px;background:radial-gradient(700px 300px at 50% 0,#1d3a8a55,transparent),linear-gradient(180deg,#0b1224,#070b14);border:1px solid #ffffff14;border-radius:24px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0;letter-spacing:.04em}.hero h1 span{color:#ff3b30}.hero p{color:#9fb0d0}
+.search{max-width:640px;margin:22px auto 0;display:flex;gap:10px}.search input{flex:1;padding:15px 18px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-size:16px;outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0}.chip{padding:8px 16px;border:1px solid #ffffff22;border-radius:999px;cursor:pointer;background:#ffffff08}.chip.on{background:#ff3b30;border-color:#ff3b30;color:#fff}
+h2{margin:34px 0 14px;font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#121a2e,#0c1322);border:1px solid #ffffff14;border-radius:16px;padding:18px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#ff3b3066}
+.card b{font-size:17px}.card p{color:#93a4c4;font-size:13px;line-height:1.6;margin:8px 0 0}.tag{font-size:11px;color:#ffb3ae}
+footer{text-align:center;color:#71809f;margin-top:50px;font-size:13px}footer a{color:#c8d4ef}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}}
+</style></head><body><div class="wrap">
+<header class="hero"><h1><span>威软</span>导航</h1><p>常用 · VPS · 独立服务器 · AI · 前沿科技 · 实用工具 · 开发</p>
+<div class="search"><input id="q" placeholder="搜索网站，如 DMIT / ChatGPT / GitHub…" autocomplete="off"></div></header>
+<nav class="chips" id="chips"></nav><main id="main"></main>
+<footer>© 威软科技 · <a href="https://weiruan.org">weiruan.org</a> · <a href="https://www.cnmdnews.com">CNMD NEWS</a> · <a href="https://github.com/weiruankeji2025">GitHub</a></footer></div>
+<script>
+const DATA=[
+["常用网站",[["威软科技","https://weiruan.org","开源项目与工具门户"],["CNMD NEWS","https://www.cnmdnews.com","中英双语时政新闻"],["GitHub","https://github.com/weiruankeji2025","威软开源主页"],["YouTube","https://www.youtube.com/@CNMDNEWS","CNMD NEWS 中文"],["Greasy Fork","https://greasyfork.org","油猴脚本"],["NodeSeek","https://www.nodeseek.com","VPS 社区"],["Bilibili","https://www.bilibili.com","视频"],["知乎","https://www.zhihu.com","问答"]]],
+["VPS",[["DMIT","https://www.dmit.io","三网 CN2 GIA"],["搬瓦工","https://bandwagonhost.com","CN2 GIA"],["Vmiss","https://vmiss.com","9929/CMIN2"],["绿云 GreenCloud","https://greencloudvps.com","Ryzen VPS"],["VMRack","https://vmrack.net","Premium 线路"],["HostDare","https://hostdare.com","CSSD 系列"],["RackNerd","https://www.racknerd.com","廉价大流量"],["威软补货看板","https://weiruan.org/index.php/restock/","六家库存公开版"]]],
+["独立服务器",[["Psychz","https://www.psychz.net","洛杉矶 cMetal"],["Hetzner","https://www.hetzner.com","德国独服"],["OVH","https://www.ovhcloud.com","全球独服"],["RAKsmart","https://www.raksmart.com","美国独服"],["VPSNerds","https://vpsnerds.com","特惠独服"],["威软 VPS 测评库","https://weiruankeji2025.github.io/weiruan-vps-reviews/","只记已核实档案"]]],
+["AI",[["ChatGPT","https://chatgpt.com","OpenAI"],["Claude","https://claude.ai","Anthropic"],["Gemini","https://gemini.google.com","Google"],["DeepSeek","https://chat.deepseek.com","深度求索"],["通义千问","https://tongyi.aliyun.com","阿里"],["Hugging Face","https://huggingface.co","模型社区"],["即梦 AI","https://jimeng.jianying.com","AI 视频"],["威软 AI 比价","https://weiruan.org/index.php/ai/","模型价格对比"]]],
+["前沿科技",[["Hacker News","https://news.ycombinator.com","科技头条"],["GitHub Trending","https://github.com/trending","开源热门"],["Product Hunt","https://www.producthunt.com","新产品"],["arXiv","https://arxiv.org","论文"],["SpaceX","https://www.spacex.com","航天"],["威软新闻","https://weiruan.org","每日 AI/VPS/开源"]]],
+["实用工具",[["威软工具门户","https://weiruan.org/index.php/projects/","全部在线工具"],["文件传输","https://weiruan.org/index.php/transfer/","取件码传文件"],["IP 体检","https://weiruan.org/index.php/ip/","IP 风险检测"],["PDF 工具箱","https://weiruan.org/index.php/pdf/","在线 PDF"],["图片工具箱","https://weiruan.org/index.php/image-tool/","在线图片"],["抖音解析","https://weiruankeji2025.github.io/douyin-parser/","无水印解析"],["Cloudflare","https://dash.cloudflare.com","CDN/DNS"],["Speedtest","https://www.speedtest.net","测速"]]],
+["友链开发",[["威软开源","https://weiruan.org/index.php/projects/","70+ 项目"],["MDN","https://developer.mozilla.org","Web 文档"],["Stack Overflow","https://stackoverflow.com","编程问答"],["Vercel","https://vercel.com","部署"],["Cloudflare Pages","https://pages.cloudflare.com","静态托管"],["WordPress","https://wordpress.org","建站"],["申请友链","https://weiruan.org","联系威软科技互换友链"]]]
+];
+const chips=document.getElementById('chips'),main=document.getElementById('main'),q=document.getElementById('q');let cur='全部';
+['全部',...DATA.map(d=>d[0])].forEach(c=>{let s=document.createElement('span');s.className='chip'+(c==cur?' on':'');s.textContent=c;s.onclick=()=>{cur=c;render()};chips.appendChild(s)});
+function render(){document.querySelectorAll('.chip').forEach(e=>e.classList.toggle('on',e.textContent==cur));let kw=q.value.trim().toLowerCase();main.innerHTML='';
+DATA.filter(([c])=>cur=='全部'||c==cur).forEach(([c,items])=>{let list=items.filter(([n,u,d])=>!kw||(n+d+u).toLowerCase().includes(kw));if(!list.length)return;
+let h=document.createElement('h2');h.textContent=c;main.appendChild(h);let g=document.createElement('div');g.className='grid';
+list.forEach(([n,u,d])=>{let a=document.createElement('a');a.className='card';a.href=u;a.target='_blank';a.rel='noopener';a.innerHTML=`<span class="tag">${c}</span><br><b>${n}</b><p>${d}</p>`;g.appendChild(a)});main.appendChild(g)});}
+q.oninput=render;render();
+</script></body></html>
