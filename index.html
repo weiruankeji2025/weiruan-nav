@@ -56,8 +56,8 @@ footer{text-align:center;color:#8a99b3;margin-top:54px;font-size:13px}footer a{c
 <div class="stats"><span><b id="st-total">-</b>收录站点</span><span><b>7</b>大分类</span><span><b>每日</b>持续更新</span></div></header>
 <section class="cnm13-ad" id="cnm13-ad" aria-label="cnm13 推广">
 <a href="https://github.com/weiruankeji2025/cnm13" target="_blank" rel="noopener sponsored">
-<span class="logo">13</span>
-<span class="txt"><span class="tag2">威软科技开源 · v1.0.0 正式版</span><b>cnm13 多核心代理客户端</b><p>四主题 · 真延迟测试 · sing-box + Xray 双核心，Windows / 安卓免费下载，点进来给个 Star ⭐</p></span>
+<span class="logo" style="background:#fff;overflow:hidden"><img src="assets/logo.png" alt="cnm13 logo" style="width:100%;height:100%;object-fit:contain;display:block"></span>
+<span class="txt"><span class="tag2">威软科技开源 · v1.0.3 正式版</span><b>cnm13 多核心代理客户端</b><p>四主题 · 真延迟测试 · sing-box + Xray 双核心，Windows / 安卓免费下载，点进来给个 Star ⭐</p></span>
 <span class="star">⭐ 求 Star</span>
 </a>
 <button type="button" class="x" id="cnm13-ad-x" aria-label="关闭广告">&times;</button>
@@ -81,7 +81,7 @@ function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt
 const LIMIT=8,expanded=new Set();
 function card(c,n,u,d){let a=document.createElement('a');a.className='card';a.href=u;a.target='_blank';a.rel='noopener';
 let host='';try{host=new URL(u).hostname}catch(e){}
-a.innerHTML=`<span class="avatar" style="background:${COLORS[c]||'#e60012'}">${esc(n.trim()[0].toUpperCase())}${host?`<img src="https://icons.duckduckgo.com/ip3/${host}.ico" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span><span class="tag">${esc(c)}</span><br><b>${esc(n)}</b><p>${esc(d)}</p></span>`;return a}
+a.innerHTML=`<span class="avatar" style="background:${COLORS[c]||'#e60012'}">${esc(n.trim()[0].toUpperCase())}${host?`<img src="${u.includes('weiruankeji2025/cnm13')?'assets/logo.png':'https://icons.duckduckgo.com/ip3/'+host+'.ico'}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span><span class="tag">${esc(c)}</span><br><b>${esc(n)}</b><p>${esc(d)}</p></span>`;return a}
 function render(){document.querySelectorAll('.chip').forEach(e=>e.classList.toggle('on',e.textContent==cur));let kw=q.value.trim().toLowerCase();main.innerHTML='';let shown=0;
 DATA.filter(([c])=>cur=='全部'||c==cur).forEach(([c,items])=>{let list=items.filter(([n,u,d])=>!kw||(n+d+u).toLowerCase().includes(kw));if(!list.length)return;shown+=list.length;
 let fold=!kw&&cur=='全部'&&list.length>LIMIT&&!expanded.has(c);
