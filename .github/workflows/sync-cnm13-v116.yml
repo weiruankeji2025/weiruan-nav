@@ -1,0 +1,26 @@
+name: sync-cnm13-v116
+on:
+  push:
+    paths: ['.github/workflows/sync-cnm13-v116.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync cnm13 v1.1.6 in navigation and hero
+        run: |
+          set -e
+          grep -rn "v1.1.5" index.html README.md || true
+          sed -i 's/v1\.1\.5/v1.1.6/g; s/v115/v116/g; s/cnm13-setup-v1.1.6.exe/cnm13-setup-v1.1.6.exe/g' index.html README.md
+          sed -i 's#assets/cnm13-cover.png#https://raw.githubusercontent.com/weiruankeji2025/cnm13/main/docs/assets/cnm13-banner-v116.png#g' index.html
+          grep -rn "v1.1.6" index.html README.md | head -20
+          ! grep -rn "v1.1.5" index.html README.md
+      - name: Commit sync
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html README.md
+          git commit -m "sync: cnm13 v1.1.6 navigation hero banner" || echo no-changes
+          git push
